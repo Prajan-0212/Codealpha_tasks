@@ -1,0 +1,30 @@
+<h2>Create Project</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Project Name">
+
+    <br><br>
+
+    <textarea
+        name="description"
+        placeholder="Project Description"></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Create Project
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">
+    Back to Dashboard
+</a>

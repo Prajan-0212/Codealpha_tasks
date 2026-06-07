@@ -1,0 +1,134 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Social Media</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Social Media Feed 🚀</h1>
+
+        <a href="/logout/">Logout</a>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <textarea
+                name="content"
+                placeholder="What's on your mind?"
+                rows="4"></textarea>
+
+            <button type="submit">
+
+                Post
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% for post in posts %}
+
+    <div class="card">
+
+        <p class="post-user">
+
+            {{ post.user.username }}
+
+        </p>
+
+        <a href="/follow/{{ post.user.id }}/">
+
+            👥 Follow / Unfollow
+
+        </a>
+
+        <p>
+
+            Followers :
+            {{ post.user.profile.followers.count }}
+
+        </p>
+
+        <p>
+
+            {{ post.content }}
+
+        </p>
+
+        <p class="small-text">
+
+            {{ post.created_at }}
+
+        </p>
+
+        <a href="/like/{{ post.id }}/">
+
+            ❤️ Like
+
+        </a>
+
+        <p>
+
+            Total Likes :
+            {{ post.likes.count }}
+
+        </p>
+
+        <hr>
+
+        <form method="POST"
+              action="/comment/{{ post.id }}/">
+
+            {% csrf_token %}
+
+            <input type="text"
+                   name="content"
+                   placeholder="Write comment">
+
+            <button type="submit">
+
+                Comment
+
+            </button>
+
+        </form>
+
+        <h4>Comments</h4>
+
+        {% for comment in post.comment_set.all %}
+
+            <p>
+
+                <b>{{ comment.user.username }}</b>
+
+                : {{ comment.content }}
+
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+
+</html>

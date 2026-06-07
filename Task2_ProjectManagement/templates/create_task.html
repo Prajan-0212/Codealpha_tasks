@@ -1,0 +1,61 @@
+<h2>Add Task</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="title"
+placeholder="Task Title">
+
+<br><br>
+
+<textarea
+name="description"
+placeholder="Task Description"></textarea>
+
+<br><br>
+
+<select name="assigned_to">
+
+{% for user in users %}
+
+<option value="{{ user.id }}">
+
+{{ user.username }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<select name="status">
+
+<option>To Do</option>
+
+<option>In Progress</option>
+
+<option>Completed</option>
+
+</select>
+
+<br><br>
+<br><br>
+
+<label>Due Date</label>
+
+<input
+type="date"
+name="due_date">
+
+<button type="submit">
+
+Create Task
+
+</button>
+
+</form>

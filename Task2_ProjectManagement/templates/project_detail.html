@@ -1,0 +1,80 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>{{ project.name }}</title>
+
+<link rel="stylesheet"
+      href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+<div class="navbar">
+
+<a href="/">Dashboard</a>
+
+<a href="/project/{{ project.id }}/task/">
+
+Add Task
+
+</a>
+
+</div>
+
+<div class="container">
+
+<h1>{{ project.name }}</h1>
+
+<p>{{ project.description }}</p>
+
+<hr>
+
+{% for task in tasks %}
+
+<div class="card">
+
+<h3>
+
+<a href="/task/{{ task.id }}/">
+
+{{ task.title }}
+
+</a>
+
+</h3>
+
+<p>{{ task.description }}</p>
+
+<p>Status: {{ task.status }}</p>
+
+<p>
+Due Date:
+{{ task.due_date }}
+</p>
+
+<p>
+
+Assigned To:
+{{ task.assigned_to.username }}
+
+</p>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+
+No Tasks Found
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

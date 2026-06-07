@@ -1,0 +1,55 @@
+<h1>{{ task.title }}</h1>
+
+<p>{{ task.description }}</p>
+
+<p>Status: {{ task.status }}</p>
+
+<p>
+
+Assigned To:
+
+{{ task.assigned_to.username }}
+
+</p>
+
+<hr>
+
+<h3>Comments</h3>
+
+{% for comment in comments %}
+
+<p>
+
+<b>{{ comment.user.username }}</b>
+
+: {{ comment.text }}
+
+</p>
+
+{% empty %}
+
+<p>No comments yet.</p>
+
+{% endfor %}
+
+<hr>
+
+<form
+method="POST"
+action="/task/{{ task.id }}/comment/">
+
+{% csrf_token %}
+
+<textarea
+name="text"
+placeholder="Write a comment"></textarea>
+
+<br><br>
+
+<button type="submit">
+
+Add Comment
+
+</button>
+
+</form>
